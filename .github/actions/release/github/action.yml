@@ -1,5 +1,5 @@
 name: Create GitHub Release
-description: Attest the release distributions and publish the GitHub Release notes and assets.
+description: Create a draft release, attach its notes and attestation, then publish it.
 
 inputs:
   version:
@@ -15,7 +15,7 @@ runs:
         name: distributions
         path: dist
 
-    - name: Create GitHub Release
+    - name: Create GitHub Release Draft
       env:
         GH_TOKEN: ${{ github.token }}
         VERSION: ${{ inputs.version }}
@@ -24,7 +24,7 @@ runs:
 
     - name: Attest Distributions
       id: attest
-      uses: actions/attest-build-provenance@v3
+      uses: actions/attest@v4.2.2
       with:
         subject-path: dist/*
 
