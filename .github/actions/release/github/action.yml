@@ -9,12 +9,14 @@ inputs:
 runs:
   using: composite
   steps:
+    # Use the same distribution artifact that was published to PyPI.
     - name: Download Distribution Artifacts
       uses: actions/download-artifact@v8.0.2
       with:
         name: distributions
         path: dist
 
+    # Create the release as a draft so users cannot see incomplete notes or assets.
     - name: Create GitHub Release Draft
       env:
         GH_TOKEN: ${{ github.token }}
@@ -22,12 +24,14 @@ runs:
       shell: bash
       run: bash .github/actions/release/github/create.sh "$VERSION"
 
+    # Generate provenance for the exact distributions downloaded above.
     - name: Attest Distributions
       id: attest
       uses: actions/attest@v4.2.2
       with:
         subject-path: dist/*
 
+    # Attach notes and provenance before the script publishes the draft as its last step.
     - name: Publish Release Notes and Attestation
       env:
         GH_TOKEN: ${{ github.token }}

@@ -12,6 +12,7 @@ fi
 
 gh release upload "$tag" "$bundle_path" --clobber
 
+# Stamp the notes immediately before publishing the fully prepared draft.
 release_date="$(date -u '+%B %-d, %Y')"
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 VERSION="$version" RELEASE_DATE="$release_date" TEMPLATE_PATH="$script_dir/notes.md" python - <<'PY'
@@ -25,4 +26,5 @@ Path("release-notes.md").write_text(notes)
 PY
 
 gh release edit "$tag" --notes-file release-notes.md
+# Publishing is deliberately the final operation so immutable releases are complete.
 gh release edit "$tag" --draft=false
