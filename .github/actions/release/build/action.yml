@@ -1,0 +1,42 @@
+name: Build Release Distributions
+description: Validate the release tag, build distributions, and upload them as an artifact.
+
+outputs:
+  # Pass the checked package version to the GitHub release action.
+  version:
+    description: The package version validated against the release tag.
+    value: ${{ steps.version.outputs.version }}
+
+runs:
+  using: composite
+  steps:
+    - name: Set Up Python
+      uses: actions/setup-python@v7.1.0
+      with:
+        python-version: "3.12"
+
+    # Fail before building or publishing if the tag disagrees with package metadata.
+    - name: Verify Release Tag
+      id: version
+      shell: bash
+      run: bash .github/actions/release/build/verify.sh
+
+    - name: Install Build Dependencies
+      shell: bash
+      run: python -m pip install build twine
+
+    - name: Build Distributions
+      shell: bash
+      run: python -m build
+
+    - name: Verify Distributions
+      shell: bash
+      run: twine check --strict dist/*
+
+    # Both PyPI and provenance use this exact build artifact.
+    - name: Upload Distribution Artifacts
+      uses: actions/upload-artifact@v7.0.2
+      with:
+        name: distributions
+        path: dist/*
+        if-no-files-found: error
