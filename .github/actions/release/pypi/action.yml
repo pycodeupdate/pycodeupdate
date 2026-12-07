@@ -1,0 +1,14 @@
+name: Publish to PyPI
+description: Download and publish the verified release distributions to PyPI.
+
+runs:
+  using: composite
+  steps:
+    - name: Download Distribution Artifacts
+      uses: actions/download-artifact@v8.0.2
+      with:
+        name: distributions
+        path: dist
+
+    - name: Publish Distributions to PyPI
+      uses: pypa/gh-action-pypi-publish@v1.14.3
