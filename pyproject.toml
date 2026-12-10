@@ -64,7 +64,7 @@ Issues = "https://github.com/pycodeupdate/pycodeupdate/issues"
 Changelog = "https://pycodeupdate.github.io/changelog/"
 
 [project.scripts]
-pycodeupdate = "pycodeupdate.cli:app"
+pycodeupdate = "pycodeupdate.cli.app:app"
 
 [project.optional-dependencies]
 dev = [
