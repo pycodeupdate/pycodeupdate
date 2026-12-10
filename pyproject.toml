@@ -5,7 +5,10 @@ build-backend = "hatchling.build"
 [project]
 name = "pycodeupdate"
 dynamic = ["version"]
-description = "Remote updates for deployed Python applications."
+description = """\
+    A Python package that empowers developers to deliver remote \
+    updates to deployed client applications with automated version \
+    checking and seamless update management."""
 readme = "README.md"
 requires-python = ">=3.12"
 
@@ -48,7 +51,10 @@ import-names = [
     "pycodeupdate",
 ]
 
-dependencies = []
+dependencies = [
+    "typer>=0.29.3",
+    "requests>=2.34.0",
+]
 
 [project.urls]
 Homepage = "https://pycodeupdate.github.io/"
@@ -58,10 +64,11 @@ Issues = "https://github.com/pycodeupdate/pycodeupdate/issues"
 Changelog = "https://pycodeupdate.github.io/changelog/"
 
 [project.scripts]
-pycodeupdate = "pycodeupdate.cli:app"
+pycodeupdate = "pycodeupdate.cli.app:app"
 
 [project.optional-dependencies]
 dev = [
+    "pytest>=9.2.0",
     "ruff>=0.17.6",
     "ty>=0.0.114",
 ]
