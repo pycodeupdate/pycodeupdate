@@ -1,0 +1,62 @@
+name: CodeQL Analysis
+
+on:
+  # Analyze every push that changes the default branch.
+  push:
+    branches:
+      - main
+
+  # Analyze pull requests before they are merged into the default branch.
+  pull_request:
+    branches:
+      - main
+
+  # Analyze merge queue groups without requiring a separate trigger.
+  merge_group:
+
+  # Re-run weekly so newly published CodeQL queries can detect existing issues.
+  schedule:
+    - cron: "30 3 * * 1"
+
+  # Allow maintainers to start an analysis from the Actions tab.
+  workflow_dispatch:
+
+# Deny permissions by default; grant only those required by the analysis job.
+permissions: {}
+
+# Cancel outdated runs when a newer commit is pushed to the same pull request or branch.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analyze:
+    name: CodeQL Analysis
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    # Grant only the permissions needed to read source and upload security results.
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+
+    steps:
+      # Fetch the source snapshot at the exact commit being analyzed.
+      - name: Check out source
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      # Initialize analyzers for Python and GitHub Actions without requiring a build.
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4.39.6
+        with:
+          languages: python, actions
+          build-mode: none
+          # Security-extended adds findings beyond CodeQL's default query suite.
+          queries: security-extended
+
+      # Extract code, run the selected queries, and upload results to code scanning.
+      - name: Analyze with CodeQL
+        uses: github/codeql-action/analyze@v4.39.6
