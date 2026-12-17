@@ -53,7 +53,7 @@ import-names = [
 
 dependencies = [
     "typer>=0.29.3",
-    "requests>=2.34.0",
+    "requests>=2.34.2",
 ]
 
 [project.urls]
