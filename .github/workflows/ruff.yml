@@ -41,18 +41,18 @@ jobs:
     steps:
       # Fetch the repository so Ruff can inspect the source tree.
       - name: Checkout
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # Run all enabled Ruff lint rules from pyproject.toml.
       # GitHub output adds inline annotations to the workflow results.
       - name: Check lint
-        uses: astral-sh/ruff-action@v4.1.0
+        uses: astral-sh/ruff-action@278981a28ce3188b1e39527901f38254bf3aac89 # v4.1.0
         with:
           args: check --output-format=github
 
       # Verify that the repository is formatted with Ruff.
       # --check keeps CI read-only, while --diff shows the required changes.
       - name: Check formatting
-        uses: astral-sh/ruff-action@v4.1.0
+        uses: astral-sh/ruff-action@278981a28ce3188b1e39527901f38254bf3aac89 # v4.1.0
         with:
           args: format --check --diff --output-format=github
