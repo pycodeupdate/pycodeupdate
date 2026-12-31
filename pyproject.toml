@@ -52,7 +52,7 @@ import-names = [
 ]
 
 dependencies = [
-    "typer>=0.29.5",
+    "typer>=0.30.1",
     "requests>=2.34.2",
 ]
 
